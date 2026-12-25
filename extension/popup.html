@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Cat Cursor</title>
+  <style>
+    :root {
+      --ground: #eaeaea;
+      --paper: #f6f6f3;
+      --ink: #050505;
+      --text: #4c4c4a;
+      --line: #d4d4d1;
+      --dim: #dcdcd9;
+      --amber: #e9b53a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 280px;
+      padding: 16px;
+      background: var(--ground);
+      color: var(--ink);
+      font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      user-select: none;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+    }
+    .card {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .label {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .sub {
+      font-size: 11.5px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .pills.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    button.pill {
+      border: 0;
+      height: 34px;
+      border-radius: 17px;
+      background: var(--ground);
+      color: var(--text);
+      font: 600 13px/1 inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    button.pill:hover {
+      background: var(--dim);
+      color: var(--ink);
+    }
+    button.pill[aria-pressed="true"] {
+      background: var(--amber);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex: none;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: var(--line);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.18s;
+    }
+    .switch input:checked + .slider {
+      background: var(--amber);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+    .host-btn {
+      width: 100%;
+      border: 0;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 13px/1 inherit;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      transition: background 0.15s;
+    }
+    .host-btn:hover {
+      background: #ffffff;
+    }
+    .host-btn.muted {
+      color: var(--text);
+    }
+    .hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Cat Cursor">
+      <span>Cat Cursor</span>
+    </div>
+    <label class="switch" title="Bật / Tắt">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Chọn mèo</div>
+    <div class="pills" id="coats">
+      <button type="button" class="pill" data-coat="black">Mèo đen</button>
+      <button type="button" class="pill" data-coat="orange">Mèo cam vằn</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Kích thước</div>
+    <div class="pills three" id="scales">
+      <button type="button" class="pill" data-scale="0.55">Nhỏ</button>
+      <button type="button" class="pill" data-scale="0.72">Vừa</button>
+      <button type="button" class="pill" data-scale="0.95">Lớn</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="label">Ẩn con trỏ gốc</div>
+        <div class="sub">Dùng chú mèo thay cho mũi tên</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="hideCursor">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <button type="button" class="host-btn" id="hostToggle" hidden></button>
+  <div class="hint">Di chuyển chuột trên trang web để thấy mèo đuổi theo</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
